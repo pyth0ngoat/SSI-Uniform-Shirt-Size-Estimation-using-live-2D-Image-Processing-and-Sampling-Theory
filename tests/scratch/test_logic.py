@@ -1,17 +1,20 @@
+from pathlib import Path
 import cv2
 import numpy as np
 import mediapipe as mp
 from mediapipe.tasks import python
 from mediapipe.tasks.python import vision
 
-base_options = python.BaseOptions(model_asset_path='pose_landmarker_heavy.task')
+ROOT_DIR = Path(__file__).resolve().parents[2]
+
+base_options = python.BaseOptions(model_asset_path=str(ROOT_DIR / 'pose_landmarker_heavy.task'))
 options = vision.PoseLandmarkerOptions(
     base_options=base_options,
     output_segmentation_masks=True
 )
 detector = vision.PoseLandmarker.create_from_options(options)
 
-img = cv2.imread(r'C:\Users\kapil\.gemini\antigravity\scratch\ssi_project\data\photos_raw\Q7. Upload the photo (File responses)\P003.jpg')
+img = cv2.imread(str(ROOT_DIR / 'data/photos_raw/P003.jpg'))
 img_rgb = cv2.cvtColor(img, cv2.COLOR_BGR2RGB)
 mp_image = mp.Image(image_format=mp.ImageFormat.SRGB, data=img_rgb)
 result = detector.detect(mp_image)

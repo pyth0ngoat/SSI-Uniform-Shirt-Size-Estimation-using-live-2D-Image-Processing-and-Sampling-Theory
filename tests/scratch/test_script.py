@@ -1,12 +1,17 @@
+from pathlib import Path
+import sys
+
+ROOT_DIR = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(ROOT_DIR / "src"))
+
 from ssi.config import load_config
 import pandas as pd
 import numpy as np
 import re
 from datetime import datetime
-import sys
 
 config = load_config()
-df = pd.read_excel('C:/Users/kapil/.gemini/antigravity/scratch/ssi_project/data/raw/responses_export.xlsx.xlsx', sheet_name='Form Responses 1')
+df = pd.read_excel(ROOT_DIR / 'data/raw/responses_export.xlsx.xlsx', sheet_name='Form Responses 1')
 cols = {
     'Timestamp': 'timestamp',
     'A1. Participant code (from the slip)': 'code',

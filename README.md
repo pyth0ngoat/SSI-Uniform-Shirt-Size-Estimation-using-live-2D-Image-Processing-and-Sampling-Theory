@@ -84,7 +84,7 @@ python demo.py --input path/to/full_body_photo.jpg --headless
 Sampling-Project/
 ├── config.yaml                   # Reproducibility seed, QC thresholds, CV/bootstrap/gate parameters
 ├── requirements.txt              # Python dependencies
-├── pytest.ini                    # Sets pythonpath = src for pytest
+├── pytest.ini                    # Sets pythonpath = src, testpaths = tests, and skips tests/scratch
 ├── demo.py                       # Live webcam / image / video prediction demo
 ├── run_all.py                    # Top-level pipeline runner (see note in Pipeline section)
 ├── pose_landmarker_heavy.task    # MediaPipe Pose Landmarker (Heavy) task bundle
@@ -122,7 +122,7 @@ Sampling-Project/
 │   ├── figures/                  # Generated PNG charts (300 dpi)
 │   ├── report/                   # Markdown/DOCX report outputs and facts.json
 │   └── verification_report.md    # Automated verification and privacy audit checklist
-└── tests/                        # Unit & golden-expectation tests
+└── tests/                        # Unit & golden-expectation tests (plus scratch/ dev scripts)
 ```
 
 ### Privacy & Excluded Files

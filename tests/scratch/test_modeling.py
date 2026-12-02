@@ -1,8 +1,14 @@
+import os
+import sys
+from pathlib import Path
+
+ROOT_DIR = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(ROOT_DIR / "src"))
+
 import pandas as pd
 import numpy as np
 import json
 import warnings
-from pathlib import Path
 from sklearn.pipeline import Pipeline
 from sklearn.preprocessing import StandardScaler
 from sklearn.impute import SimpleImputer
@@ -112,6 +118,7 @@ def get_boot_ci(y_true, oof_preds, oof_probs, task='class', n_boot=10, seed=2026
 
 
 def run_modeling():
+    os.chdir(ROOT_DIR)
     config = load_config()
     gate_status, gate_reason = run_gate("BOYS")
     if gate_status == "NOT_FIT":

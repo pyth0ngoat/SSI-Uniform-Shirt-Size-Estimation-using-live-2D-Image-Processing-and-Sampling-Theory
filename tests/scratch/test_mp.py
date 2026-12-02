@@ -1,13 +1,16 @@
+from pathlib import Path
 import cv2
 import mediapipe as mp
 import numpy as np
+
+ROOT_DIR = Path(__file__).resolve().parents[2]
 
 def test_mp():
     mp_pose = mp.solutions.pose
     pose = mp_pose.Pose(static_image_mode=True, model_complexity=2, enable_segmentation=True)
     
     # Read first photo
-    img_path = r"C:\Users\kapil\.gemini\antigravity\scratch\ssi_project\data\photos_raw\Q7. Upload the photo (File responses)\P003.jpg"
+    img_path = str(ROOT_DIR / "data/photos_raw/P003.jpg")
     image = cv2.imread(img_path)
     if image is None:
         print("Failed to read image")
